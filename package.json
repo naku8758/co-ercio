@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "sitemap": "node scripts/sitemap.mjs",
-    "backup": "node scripts/backup.mjs"
+    "backup": "node scripts/backup.mjs",
+    "guide": "node scripts/guide-pdf.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
