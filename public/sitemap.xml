@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://co-ercio.pages.dev/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://co-ercio.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://co-ercio.pages.dev/" />
+  </url>
+  <url>
+    <loc>https://co-ercio.pages.dev/catalogo</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://co-ercio.pages.dev/catalogo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://co-ercio.pages.dev/catalogo" />
+  </url>
+  <url>
+    <loc>https://co-ercio.pages.dev/favoritos</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://co-ercio.pages.dev/favoritos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://co-ercio.pages.dev/favoritos" />
+  </url>
+  <url>
+    <loc>https://co-ercio.pages.dev/login</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://co-ercio.pages.dev/login" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://co-ercio.pages.dev/login" />
+  </url>
+</urlset>

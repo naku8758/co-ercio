@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://co-ercio.pages.dev/sitemap.xml
