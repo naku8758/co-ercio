@@ -109,6 +109,15 @@ export const api = {
     if (error) friendly(error, 'No se pudo abrir el inicio de sesión con Google.')
   },
 
+  async signInWithPassword(email: string, password: string): Promise<void> {
+    if (isDemo) {
+      demo.demoSignIn()
+      return
+    }
+    const { error } = await requireClient().auth.signInWithPassword({ email, password })
+    if (error) friendly(error, 'Correo o contraseña incorrectos.')
+  },
+
   async signOut(): Promise<void> {
     if (isDemo) {
       demo.demoSignOut()

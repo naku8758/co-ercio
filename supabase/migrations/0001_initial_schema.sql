@@ -222,7 +222,8 @@ alter table public.admin_sessions enable row level security;
 alter table public.admin_log enable row level security;
 alter table public.product_views enable row level security;
 alter table public.price_history enable row level security;
-alter table storage.objects enable row level security;
+-- storage.objects ya tiene RLS activo y es propiedad de supabase_storage_admin;
+-- ALTER TABLE desde la rol postgres no está permitido en proyectos hosted.
 
 do $block$
 begin

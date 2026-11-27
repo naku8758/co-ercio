@@ -11,3 +11,6 @@ test-results
 .taste-skill
 *.tsbuildinfo
 backups/*.json
+.netlify/
+supabase/.temp/
+.tmp-*

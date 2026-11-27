@@ -46,6 +46,7 @@ interface StoreContextValue {
   isDemo: boolean
   toggleTheme: () => void
   signIn: () => Promise<void>
+  signInWithEmail: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
   unlockAdmin: (pin: string) => Promise<boolean>
   lockAdmin: () => Promise<void>
@@ -181,6 +182,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [refreshSession, toast])
 
+  const signInWithEmail = useCallback(
+    async (email: string, password: string) => {
+      try {
+        await api.signInWithPassword(email, password)
+        await refreshSession()
+        toast('Sesión iniciada correctamente.')
+      } catch (error) {
+        toast(error instanceof Error ? error.message : 'No se pudo iniciar sesión.', 'error')
+        throw error
+      }
+    },
+    [refreshSession, toast],
+  )
+
   const signOut = useCallback(async () => {
     try {
       await api.signOut()
@@ -246,6 +261,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       isDemo: api.demo,
       toggleTheme,
       signIn,
+      signInWithEmail,
       signOut,
       unlockAdmin,
       lockAdmin,
@@ -264,6 +280,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       theme,
       toggleTheme,
       signIn,
+      signInWithEmail,
       signOut,
       unlockAdmin,
       lockAdmin,

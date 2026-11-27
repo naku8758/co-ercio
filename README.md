@@ -4,6 +4,16 @@ Catálogo público en español para Colombia, con cuentas, favoritos, consultas 
 
 ---
 
+## 0. Producción actual
+
+- URL pública: <https://co-ercio.netlify.app>
+- Proyecto Supabase: `vfhyizswhfltnrdxlsyp`, región `sa-east-1` (plan gratuito).
+- Migraciones aplicadas: `0000*`, `0001`, `0002`, `0003` y `0004`. Catálogo con 22 productos.
+- Ingreso en producción: **correo y contraseña** en `/login` y `/admin`, seguido del PIN guardado como bcrypt en Supabase.
+- Las credenciales del administrador se entregan fuera del repositorio; nunca se suben al repo ni al navegador.
+
+---
+
 ## 1. Modo demostración (sin servicios)
 
 Si `VITE_SUPABASE_URL` o `VITE_SUPABASE_ANON_KEY` no están definidos (o contienen `TU-PROYECTO`), la app entra en modo demo:
@@ -35,13 +45,13 @@ Para producción **no** existe PIN por defecto: debes definir el correo administ
    ```
 
    y pega el resultado en `pin_hash`. Nunca subas tu PIN ni un `service_role` al repositorio.
-5. **Authentication → Providers → Google**: activa Google y crea un OAuth Client (tipo *Web application*) en Google Cloud. Usa como URI autorizada:
+5. **Autenticación**: la app ya incluye ingreso con correo y contraseña, así que Google es opcional. Si quieres activarlo, crea un OAuth Client (tipo *Web application*) en Google Cloud y usa como URI autorizada:
 
    ```text
    https://TU-REF.supabase.co/auth/v1/callback
    ```
 
-   Pega el Client ID y el Client Secret en Supabase.
+   Pega el Client ID y el Client Secret en Supabase → Authentication → Providers → Google.
 6. **Authentication → URL Configuration**: define `Site URL` con tu dominio final y agrega en `Redirect URLs`:
 
    ```text

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { Navigate, Link } from 'react-router-dom'
 import { Heart, MessageCircle, ShieldCheck } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
@@ -7,13 +9,30 @@ import { Magnetic } from '../components/ui/Magnetic'
 import { GoogleIcon } from '../components/ui/GoogleIcon'
 
 export function Login() {
-  const { user, signIn, settings, isDemo } = useStore()
+  const { user, signIn, signInWithEmail, settings, isDemo } = useStore()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
   useSeo({
     title: `Iniciar sesión · ${settings.name || 'Co-Ercio'}`,
-    description: 'Entra con tu cuenta de Google para guardar favoritos y consultar tus mensajes.',
+    description: 'Entra con tu correo para guardar favoritos y consultar tus mensajes.',
     path: '/login',
   })
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await signInWithEmail(email.trim(), password)
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'No se pudo iniciar sesión.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   if (user) return <Navigate to="/cuenta" replace />
 
@@ -25,14 +44,51 @@ export function Login() {
         </div>
         <h1>Entra a tu cuenta</h1>
         <p>
-          Guarda favoritos, revisa tus consultas y compra con una experiencia más rápida. Usamos
-          Google para que no tengas que recordar otra contraseña.
+          Guarda favoritos, revisa tus consultas y compra con una experiencia más rápida. Entra con
+          tu correo y contraseña.
         </p>
 
-        <button type="button" className="google-btn" onClick={signIn}>
-          <GoogleIcon />
-          Continuar con Google
-        </button>
+        {isDemo ? (
+          <button type="button" className="google-btn" onClick={signIn}>
+            <GoogleIcon />
+            Continuar con Google
+          </button>
+        ) : (
+          <form onSubmit={submit} style={{ display: 'grid', gap: 12 }}>
+            <div className="field">
+              <label htmlFor="login-email">Correo electrónico</label>
+              <input
+                id="login-email"
+                className="input"
+                type="email"
+                autoComplete="username"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="login-password">Contraseña</label>
+              <input
+                id="login-password"
+                className="input"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+            </div>
+            {error && (
+              <p className="field-error" role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+              {busy ? 'Entrando…' : 'Entrar'}
+            </button>
+          </form>
+        )}
 
         {isDemo && (
           <div className="auth-note">
@@ -60,7 +116,7 @@ export function Login() {
           <li className="trust-item">
             <ShieldCheck aria-hidden="true" />
             <span>
-              <strong>Cuenta segura</strong> con la verificación de Google.
+              <strong>Cuenta segura</strong> con sesión protegida.
             </span>
           </li>
         </ul>

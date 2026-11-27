@@ -46,8 +46,19 @@ const TITLES: Record<Section, { title: string; subtitle: string }> = {
 }
 
 export default function Admin() {
-  const { user, admin, settings, isDemo, signIn, unlockAdmin, lockAdmin, signOut, refreshSettings, refreshCategories } =
-    useStore()
+  const {
+    user,
+    admin,
+    settings,
+    isDemo,
+    signIn,
+    signInWithEmail,
+    unlockAdmin,
+    lockAdmin,
+    signOut,
+    refreshSettings,
+    refreshCategories,
+  } = useStore()
   const { toast } = useToast()
   const [section, setSection] = useState<Section>('resumen')
   const [stats, setStats] = useState<AdminStats | null>(null)
@@ -96,7 +107,9 @@ export default function Admin() {
   }, [admin, refresh])
 
   if (!user) {
-    return <AdminLogin isDemo={isDemo} onSignIn={signIn} />
+    return (
+      <AdminLogin isDemo={isDemo} onSignIn={signIn} onSignInEmail={signInWithEmail} />
+    )
   }
 
   if (!admin) {
@@ -247,7 +260,33 @@ export default function Admin() {
   )
 }
 
-function AdminLogin({ isDemo, onSignIn }: { isDemo: boolean; onSignIn: () => Promise<void> }) {
+function AdminLogin({
+  isDemo,
+  onSignIn,
+  onSignInEmail,
+}: {
+  isDemo: boolean
+  onSignIn: () => Promise<void>
+  onSignInEmail: (email: string, password: string) => Promise<void>
+}) {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await onSignInEmail(email.trim(), password)
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'No se pudo iniciar sesión.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <div className="adm-gate">
       <div className="adm-gate-card">
@@ -257,18 +296,55 @@ function AdminLogin({ isDemo, onSignIn }: { isDemo: boolean; onSignIn: () => Pro
         </span>
         <h1>Panel de administración</h1>
         <p>
-          Esta zona es solo para el equipo de JFG Suministros. Entra con la cuenta de Google
-          autorizada y luego confirma con el PIN.
+          Esta zona es solo para el equipo de JFG Suministros. Entra con tu correo autorizado y
+          luego confirma con el PIN.
         </p>
-        <button type="button" className="google-btn" onClick={onSignIn}>
-          <GoogleIcon />
-          Continuar con Google
-        </button>
-        {isDemo && (
-          <div className="auth-note">
-            <strong>Demostración:</strong> este botón entra con la cuenta de ejemplo. El PIN del
-            panel es <strong>246810</strong>.
-          </div>
+        {isDemo ? (
+          <>
+            <button type="button" className="google-btn" onClick={onSignIn}>
+              <GoogleIcon />
+              Continuar con Google
+            </button>
+            <div className="auth-note">
+              <strong>Demostración:</strong> este botón entra con la cuenta de ejemplo. El PIN del
+              panel es <strong>246810</strong>.
+            </div>
+          </>
+        ) : (
+          <form onSubmit={submit} style={{ display: 'grid', gap: 12 }}>
+            <div className="field">
+              <label htmlFor="admin-email">Correo electrónico</label>
+              <input
+                id="admin-email"
+                className="input"
+                type="email"
+                autoComplete="username"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="admin-password">Contraseña</label>
+              <input
+                id="admin-password"
+                className="input"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+            </div>
+            {error && (
+              <p className="field-error" role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+              {busy ? 'Entrando…' : 'Entrar al panel'}
+            </button>
+          </form>
         )}
         <Link to="/" className="text-link" style={{ display: 'inline-block', marginTop: 20 }}>
           Volver al catálogo
