@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-CO" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a2242" />
+    <meta name="page-type" content="product" />
+    <meta name="site-kind" content="other" />
+    <title>Co-Ercio · Catálogo de productos en Colombia</title>
+    <meta
+      name="description"
+      content="Co-Ercio, el catálogo de JFG Suministros y SAS. Encuentra productos de tecnología, hogar, moda y más. Pide directo por WhatsApp con precios en COP."
+    />
+    <meta name="author" content="JFG Suministros y SAS" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Co-Ercio" />
+    <meta property="og:title" content="Co-Ercio · Todo lo que buscas, en un solo catálogo" />
+    <meta
+      property="og:description"
+      content="Productos seleccionados, precios en COP y atención directa por WhatsApp. Un catálogo de JFG Suministros y SAS."
+    />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Arranque sin parpadeo: el splash vive aquí y React lo retira. */
+      html,
+      body {
+        margin: 0;
+        background: #f6f7f9;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #06152b;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #boot.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #boot .mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: #2563eb;
+        display: grid;
+        place-items: center;
+        animation: bootpulse 1.4s ease-in-out infinite;
+      }
+      #boot .mark:after {
+        content: '';
+        width: 22px;
+        height: 22px;
+        border: 5px solid #ffd166;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: bootspin 0.9s linear infinite;
+      }
+      #boot .word {
+        margin-top: 14px;
+        color: #fff;
+        font: 700 15px/1 Archivo, system-ui, sans-serif;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      @keyframes bootspin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes bootpulse {
+        50% {
+          transform: scale(0.94);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .mark,
+        #boot .mark:after {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot" aria-hidden="true">
+      <div>
+        <div class="mark"></div>
+        <div class="word">Co-Ercio</div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <noscript>
+      Co-Ercio necesita JavaScript para mostrar el catálogo. Escríbenos por WhatsApp para recibir
+      el catálogo en PDF.
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

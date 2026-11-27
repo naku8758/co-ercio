@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+
+  /* Marca */
+  --blue-50: #eef4ff;
+  --blue-100: #dbe7ff;
+  --blue-200: #bcd2ff;
+  --blue-300: #8fb4ff;
+  --blue-400: #5c8dff;
+  --blue-500: #2f6bff;
+  --blue-600: #1d4ed8;
+  --blue-700: #173fb0;
+  --blue-800: #14337f;
+  --navy-900: #06152b;
+  --navy-800: #0a2242;
+  --navy-700: #0f2f57;
+
+  --yellow-100: #fff6d6;
+  --yellow-200: #ffedb0;
+  --yellow-300: #ffe08a;
+  --yellow-400: #ffd166;
+  --yellow-500: #f5c044;
+  --yellow-600: #d9a52a;
+
+  /* Neutros */
+  --bg: #f6f7f9;
+  --bg-soft: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #fbfcfe;
+  --ink: #0b1b2b;
+  --ink-2: #1c2c3e;
+  --muted: #5b6b7c;
+  --muted-2: #7d8a99;
+  --line: #e2e7ee;
+  --line-strong: #cbd4df;
+  --success: #0e9f6e;
+  --success-soft: #e5f7ef;
+  --danger: #d92d20;
+  --danger-soft: #fdecea;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+
+  --accent: var(--yellow-400);
+  --accent-ink: var(--navy-900);
+  --focus: var(--blue-500);
+
+  /* Tipografía */
+  --font-display: 'Archivo', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-3xl: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  --fs-4xl: clamp(2.4rem, 1.6rem + 3.4vw, 4.2rem);
+  --fs-hero: clamp(2.7rem, 1.6rem + 5vw, 5.4rem);
+
+  /* Espaciado, radios y sombras */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(6, 21, 43, 0.06);
+  --shadow-sm: 0 2px 6px rgba(6, 21, 43, 0.06), 0 1px 2px rgba(6, 21, 43, 0.04);
+  --shadow-md: 0 10px 24px -12px rgba(6, 21, 43, 0.24), 0 2px 6px rgba(6, 21, 43, 0.05);
+  --shadow-lg: 0 30px 60px -24px rgba(6, 21, 43, 0.32), 0 8px 20px -12px rgba(6, 21, 43, 0.18);
+  --shadow-accent: 0 14px 30px -14px rgba(245, 192, 68, 0.7);
+
+  --header-h: 74px;
+  --wrap: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #060f1c;
+  --bg-soft: #0a1828;
+  --surface: #0c1b2c;
+  --surface-2: #0f2134;
+  --ink: #eaf1f8;
+  --ink-2: #d5e1ee;
+  --muted: #9db0c4;
+  --muted-2: #7f93a8;
+  --line: #1c2f45;
+  --line-strong: #2a4059;
+  --blue-50: #10233d;
+  --blue-100: #132c4d;
+  --blue-200: #17396a;
+  --blue-500: #6f9bff;
+  --blue-600: #4b7dff;
+  --blue-700: #3b6ef5;
+  --yellow-100: #2a2412;
+  --yellow-200: #3a3115;
+  --accent: var(--yellow-400);
+  --focus: var(--yellow-400);
+  --success-soft: #0d2f24;
+  --danger-soft: #3a1613;
+  --warning-soft: #33260c;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 34px 70px -28px rgba(0, 0, 0, 0.75);
+}
