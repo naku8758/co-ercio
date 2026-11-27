@@ -2,13 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
+import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ToastProvider } from './context/ToastContext'
 import { StoreProvider } from './context/StoreContext'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
 import './styles/pages.css'
-import './styles/admin.css'
 
 document.documentElement.classList.add('js')
 try {
@@ -26,11 +26,13 @@ if (!container) throw new Error('No se encontró #root')
 createRoot(container).render(
   <StrictMode>
     <BrowserRouter>
-      <ToastProvider>
-        <StoreProvider>
-          <App />
-        </StoreProvider>
-      </ToastProvider>
+      <ErrorBoundary>
+        <ToastProvider>
+          <StoreProvider>
+            <App />
+          </StoreProvider>
+        </ToastProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   </StrictMode>,
 )

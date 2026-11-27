@@ -739,15 +739,17 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition:
-    transform 0.35s var(--ease),
+    transform 0.2s var(--ease),
     box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transform-style: preserve-3d;
   will-change: transform;
 }
 
 .product-card:hover {
-  transform: translateY(-5px);
+  transform: perspective(900px) translateY(-5px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
   box-shadow: var(--shadow-lg);
   border-color: var(--line-strong);
 }
@@ -1462,4 +1464,64 @@
   .pc-media::after {
     display: none;
   }
+}
+
+/* Error global de renderizado */
+.error-boundary {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.error-boundary-card {
+  width: min(520px, 100%);
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.error-boundary-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff3c4;
+  color: #7a4b00;
+  font: 800 24px/1 Archivo, system-ui, sans-serif;
+}
+
+.error-boundary h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.error-boundary p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.error-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.error-boundary details {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.error-boundary code {
+  display: block;
+  margin-top: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
 }

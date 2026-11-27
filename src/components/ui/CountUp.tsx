@@ -19,6 +19,7 @@ export function CountUp({
     if (!node) return
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.innerWidth < 640 ||
       !('IntersectionObserver' in window)
     ) {
       setDisplay(value)

@@ -170,6 +170,7 @@ export function Header() {
         id="mobile-menu"
         aria-label="Menú móvil"
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <div className="mobile-menu-head">
           <Logo />

@@ -1,25 +1,8 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import Lenis from 'lenis'
 import { Header } from './Header'
 import { Footer } from './Footer'
-
-function SmoothScroll() {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true })
-    let frame = requestAnimationFrame(function raf(time) {
-      lenis.raf(time)
-      frame = requestAnimationFrame(raf)
-    })
-    return () => {
-      cancelAnimationFrame(frame)
-      lenis.destroy()
-    }
-  }, [])
-  return null
-}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -51,7 +34,6 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <SmoothScroll />
       <ScrollManager />
       <a className="skip-link" href="#contenido">
         Saltar al contenido

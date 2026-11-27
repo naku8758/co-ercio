@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { Eye, Heart, ShoppingBag } from 'lucide-react'
 import type { Product } from '../../types'
 import { money, isNew, stockInfo, whatsappLink } from '../../lib/format'
@@ -19,10 +18,6 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const [quickOpen, setQuickOpen] = useState(false)
   const navigate = useNavigate()
   const cardRef = useRef<HTMLElement>(null)
-  const rx = useMotionValue(0)
-  const ry = useMotionValue(0)
-  const rotateX = useSpring(rx, { stiffness: 180, damping: 22 })
-  const rotateY = useSpring(ry, { stiffness: 180, damping: 22 })
 
   const isFavorite = favorites.includes(product.id)
   const stock = stockInfo(product)
@@ -39,15 +34,17 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     const rect = node.getBoundingClientRect()
     const px = (event.clientX - rect.left) / rect.width
     const py = (event.clientY - rect.top) / rect.height
-    rx.set((0.5 - py) * 5)
-    ry.set((px - 0.5) * 6)
+    node.style.setProperty('--rx', `${(0.5 - py) * 5}deg`)
+    node.style.setProperty('--ry', `${(px - 0.5) * 6}deg`)
     node.style.setProperty('--mx', `${px * 100}%`)
     node.style.setProperty('--my', `${py * 100}%`)
   }
 
   function reset() {
-    rx.set(0)
-    ry.set(0)
+    const node = cardRef.current
+    if (!node) return
+    node.style.setProperty('--rx', '0deg')
+    node.style.setProperty('--ry', '0deg')
   }
 
   const href = `/producto/${product.slug || product.id}`
@@ -57,18 +54,13 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
   return (
     <>
-      <motion.article
+      <article
         ref={cardRef}
         className="product-card"
-        style={{ rotateX, rotateY, transformPerspective: 900 }}
         onPointerMove={onPointerMove}
         onPointerLeave={reset}
       >
-        <motion.div
-          className="pc-media"
-          layoutId={`product-image-${product.id}`}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="pc-media">
           <Link to={href} aria-label={`Ver ${product.name}`}>
             {product.images[0] ? (
               <SmartImage
@@ -83,7 +75,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               </div>
             )}
           </Link>
-        </motion.div>
+        </div>
 
         <div className="pc-badges">
           {isNew(product.created_at) && <span className="badge badge-new">Nuevo</span>}
@@ -127,7 +119,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             </span>
           </div>
         </div>
-      </motion.article>
+      </article>
 
       <Modal
         open={quickOpen}

@@ -45,7 +45,7 @@ export function Logo({ linked = true }: { linked?: boolean }) {
   )
   if (!linked) return <span className="brand">{content}</span>
   return (
-    <Link to="/" className="brand" aria-label={`${settings.name || 'Co-Ercio'}, ir al inicio`}>
+    <Link to="/" className="brand" title="Ir al inicio">
       {content}
     </Link>
   )

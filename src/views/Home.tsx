@@ -176,7 +176,7 @@ export function Home() {
             </div>
 
             <div className="hero-mobile-strip" aria-hidden="true">
-              {heroImages.map((image, index) => (
+              {heroImages.slice(0, 2).map((image, index) => (
                 <SmartImage
                   key={image}
                   src={image}

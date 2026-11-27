@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { createPortal } from 'react-dom'
-import { motion } from 'framer-motion'
 import {
   ArrowRight,
   BadgeCheck,
@@ -211,10 +210,8 @@ export function ProductView() {
 
         <div className="product-view">
           <div className="gallery">
-            <motion.div
+            <div
               className="gallery-main"
-              layoutId={`product-image-${product.id}`}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => current?.type === 'image' && setLightbox(true)}
               role={current?.type === 'image' ? 'button' : undefined}
               tabIndex={current?.type === 'image' ? 0 : undefined}
@@ -246,7 +243,7 @@ export function ProductView() {
                   <ZoomIn />
                 </span>
               )}
-            </motion.div>
+            </div>
 
             {media.length > 1 && (
               <div className="gallery-thumbs">
