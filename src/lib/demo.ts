@@ -430,7 +430,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   tagline: 'Todo lo que buscas, en un solo catálogo',
   about:
     'Co-Ercio reúne productos de tecnología, hogar, moda y más, elegidos para que comprar sea simple. Revisa el catálogo, guarda tus favoritos y pide por WhatsApp: coordinamos pago y entrega contigo.',
-  whatsapp: '573001234567',
+  whatsapp: '573123678704',
   email: 'hola@co-ercio.example',
   facebook: 'https://www.facebook.com/profile.php?id=61595631112034',
   instagram: 'https://instagram.com/coercio',
