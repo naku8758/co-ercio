@@ -8,7 +8,7 @@ Catálogo público en español para Colombia, con cuentas, favoritos, consultas 
 
 - URL pública: <https://co-ercio.netlify.app>
 - Proyecto Supabase: `vfhyizswhfltnrdxlsyp`, región `sa-east-1` (plan gratuito).
-- Migraciones aplicadas: `0000*`, `0001`, `0002`, `0003` y `0004`. Catálogo con 22 productos.
+- Migraciones aplicadas: `0000*`, `0001`, `0002`, `0003`, `0004`, `0005` y `0006`. Catálogo con 22 productos.
 - Ingreso en producción: **correo y contraseña** en `/login` y `/admin`, seguido del PIN guardado como bcrypt en Supabase.
 - Las credenciales del administrador se entregan fuera del repositorio; nunca se suben al repo ni al navegador.
 

@@ -76,10 +76,18 @@ $t$;
 
 do $t$
 begin
-  update public.products set name = 'Hackeado por anon' where slug = 'producto-prueba-rls';
-  if found then raise exception 'FALLÓ: anon pudo actualizar productos'; end if;
-  delete from public.products where slug = 'producto-prueba-rls';
-  if found then raise exception 'FALLÓ: anon pudo borrar productos'; end if;
+  begin
+    update public.products set name = 'Hackeado por anon' where slug = 'producto-prueba-rls';
+    if found then raise exception 'FALLÓ: anon pudo actualizar productos'; end if;
+  exception when others then
+    if sqlstate <> '42501' then raise; end if;  -- permiso denegado también es éxito
+  end;
+  begin
+    delete from public.products where slug = 'producto-prueba-rls';
+    if found then raise exception 'FALLÓ: anon pudo borrar productos'; end if;
+  exception when others then
+    if sqlstate <> '42501' then raise; end if;
+  end;
   raise notice 'OK: anon no puede actualizar ni borrar productos';
 end
 $t$;
@@ -99,10 +107,18 @@ $t$;
 
 do $t$
 begin
-  update public.site_settings set name = 'Hackeado' where id = 1;
-  if found then raise exception 'FALLÓ: anon pudo actualizar site_settings'; end if;
-  delete from public.site_settings where id = 1;
-  if found then raise exception 'FALLÓ: anon pudo borrar site_settings'; end if;
+  begin
+    update public.site_settings set name = 'Hackeado' where id = 1;
+    if found then raise exception 'FALLÓ: anon pudo actualizar site_settings'; end if;
+  exception when others then
+    if sqlstate <> '42501' then raise; end if;
+  end;
+  begin
+    delete from public.site_settings where id = 1;
+    if found then raise exception 'FALLÓ: anon pudo borrar site_settings'; end if;
+  exception when others then
+    if sqlstate <> '42501' then raise; end if;
+  end;
   raise notice 'OK: anon no puede actualizar ni borrar site_settings';
 end
 $t$;
