@@ -8,6 +8,7 @@ import { ProductView } from './views/Product'
 import { Favorites } from './views/Favorites'
 import { Account } from './views/Account'
 import { Login } from './views/Login'
+import { Register } from './views/Register'
 import { NotFound } from './views/NotFound'
 
 const Admin = lazy(() => import('./views/Admin'))
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/favoritos" element={<Favorites />} />
           <Route path="/cuenta" element={<Account />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Register />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

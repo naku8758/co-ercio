@@ -47,6 +47,7 @@ interface StoreContextValue {
   toggleTheme: () => void
   signIn: () => Promise<void>
   signInWithEmail: (email: string, password: string) => Promise<void>
+  signUpWithEmail: (email: string, password: string, name: string) => Promise<boolean>
   signOut: () => Promise<void>
   unlockAdmin: (pin: string) => Promise<boolean>
   lockAdmin: () => Promise<void>
@@ -196,6 +197,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [refreshSession, toast],
   )
 
+  const signUpWithEmail = useCallback(
+    async (email: string, password: string, name: string) => {
+      try {
+        const needsConfirmation = await api.signUpWithPassword(email, password, name)
+        if (needsConfirmation) {
+          toast('Cuenta creada. Revisa tu correo para confirmarla.', 'info')
+        } else {
+          await refreshSession()
+          toast('Cuenta creada. ¡Bienvenido a Co-Ercio!')
+        }
+        return needsConfirmation
+      } catch (error) {
+        toast(error instanceof Error ? error.message : 'No se pudo crear la cuenta.', 'error')
+        throw error
+      }
+    },
+    [refreshSession, toast],
+  )
+
   const signOut = useCallback(async () => {
     try {
       await api.signOut()
@@ -262,6 +282,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toggleTheme,
       signIn,
       signInWithEmail,
+      signUpWithEmail,
       signOut,
       unlockAdmin,
       lockAdmin,
@@ -281,6 +302,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toggleTheme,
       signIn,
       signInWithEmail,
+      signUpWithEmail,
       signOut,
       unlockAdmin,
       lockAdmin,

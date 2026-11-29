@@ -38,6 +38,12 @@ function fail(message: string): never {
 function friendly(error: { message?: string } | null | undefined, fallback: string): never {
   const raw = error?.message ?? ''
   if (/duplicate key/i.test(raw)) fail('Ya existe un registro con ese dato (revisa el slug o el correo).')
+  if (/already registered|user already exists|email.*registered/i.test(raw))
+    fail('Ya existe una cuenta con ese correo. Inicia sesión o usa otro correo.')
+  if (/password.*(?:short|weak|invalid)|weak password/i.test(raw))
+    fail('La contraseña debe tener al menos 6 caracteres.')
+  if (/invalid.*email|email.*invalid|unable to validate email/i.test(raw))
+    fail('Escribe un correo electrónico válido.')
   if (/row-level security|permission denied|violates row-level/i.test(raw))
     fail('Tu sesión no tiene permiso para esta acción. Vuelve a entrar al panel.')
   if (/JWT|token|session/i.test(raw)) fail('Tu sesión expiró. Vuelve a iniciar sesión.')
@@ -116,6 +122,28 @@ export const api = {
     }
     const { error } = await requireClient().auth.signInWithPassword({ email, password })
     if (error) friendly(error, 'Correo o contraseña incorrectos.')
+  },
+
+  /** Crea una cuenta. Devuelve true cuando Supabase pide confirmar el correo. */
+  async signUpWithPassword(
+    email: string,
+    password: string,
+    name: string,
+  ): Promise<boolean> {
+    if (isDemo) {
+      demo.demoSignIn()
+      return false
+    }
+    const { data, error } = await requireClient().auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name },
+        emailRedirectTo: `${window.location.origin}/cuenta`,
+      },
+    })
+    if (error) friendly(error, 'No se pudo crear la cuenta. Intenta de nuevo.')
+    return !data.session
   },
 
   async signOut(): Promise<void> {

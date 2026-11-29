@@ -127,6 +127,10 @@ export function Login() {
           </Link>
         </Magnetic>
 
+        <p className="field-hint" style={{ marginTop: 16, textAlign: 'center' }}>
+          ¿No tienes cuenta? <Link to="/registro" className="text-link">Crea una aquí</Link>
+        </p>
+
         <p className="field-hint" style={{ marginTop: 18, textAlign: 'center' }}>
           Al entrar aceptas que guardemos tu nombre, correo y foto de perfil para tu cuenta.
         </p>

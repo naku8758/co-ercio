@@ -2,7 +2,24 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // El CSP usa un nonce para autorizar solo los scripts de la app y bloquear
+      // el badge que Netlify inyecta en el plan gratis. Vite reescribe las etiquetas
+      // <script>, así que volvemos a colocar el nonce después de la transformación.
+      name: 'coercio-csp-nonce',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        handler(html: string) {
+          return html.replace(/<script\b([^>]*)>/g, (tag, attrs: string) =>
+            /\bnonce=/.test(attrs) ? tag : `<script${attrs} nonce="coercio-2026">`,
+          )
+        },
+      },
+    },
+  ],
   build: {
     target: 'es2020',
     cssCodeSplit: true,

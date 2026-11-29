@@ -8,8 +8,11 @@ Catálogo público en español para Colombia, con cuentas, favoritos, consultas 
 
 - URL pública: <https://co-ercio.netlify.app>
 - Proyecto Supabase: `vfhyizswhfltnrdxlsyp`, región `sa-east-1` (plan gratuito).
-- Migraciones aplicadas: `0000*`, `0001`, `0002`, `0003`, `0004`, `0005` y `0006`. Catálogo con 22 productos.
-- Ingreso en producción: **correo y contraseña** en `/login` y `/admin`, seguido del PIN guardado como bcrypt en Supabase.
+- Migraciones aplicadas: `0000*` a `0007`. Catálogo inicial con **1 producto** (`Audífonos Bluetooth Nova`); el dueño agrega el resto desde el panel.
+- Registro de clientes en `/registro`: nombre, correo y contraseña. Supabase envía un correo de confirmación; después se entra por `/login`.
+- Ingreso en producción: **correo y contraseña** en `/login` y `/admin`, seguido del PIN guardado como bcrypt en Supabase. Solo el correo del dueño puede desbloquear el panel.
+- Compra: el botón de cada producto abre WhatsApp con el número real y el producto, sin pasarela de pago. Las consultas quedan registradas para el dueño en **Admin → Consultas** y para el cliente en **Mi cuenta → Consultas**.
+- El badge “Powered by Netlify” que inyecta el plan gratis se bloquea con el CSP de `public/_headers` y el nonce de `vite.config.ts`.
 - Las credenciales del administrador se entregan fuera del repositorio; nunca se suben al repo ni al navegador.
 
 ---
@@ -34,9 +37,7 @@ Para producción **no** existe PIN por defecto: debes definir el correo administ
 ## 2. Crear Supabase (plan gratuito)
 
 1. Crea un proyecto en <https://supabase.com> y elige la región más cercana (por ejemplo, `South America (São Paulo)`).
-2. En **SQL Editor**, ejecuta en orden los archivos de `supabase/migrations/`:
-   1. `0001_initial_schema.sql`
-   2. `0002_search_stats.sql`
+2. En **SQL Editor**, ejecuta en orden todos los archivos de `supabase/migrations/` (`0000*`, `0001`, `0002`, `0003`, `0004`, `0005`, `0006` y `0007`). Alternativamente usa `supabase db push --remote`.
 3. Ejecuta `supabase/tests/security.sql` como verificación. Es un script de comprobación, **no** una migración: confirma que anon/authenticated no puedan escribir productos, leer ajenos ni llamar funciones de administrador.
 4. Opcional: `supabase/seed.sql` contiene datos de ejemplo. La fila de `admins` viene comentada: genera tu hash con:
 
